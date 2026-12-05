@@ -3,6 +3,20 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [13.0.0](https://github.com/christophehurpeau/router-segments/compare/v12.2.2...v13.0.0) (2026-12-05)
+
+### ⚠ BREAKING CHANGES
+
+* **deps:** update dependency path-to-regexp to v9 ([#1197](https://github.com/christophehurpeau/router-segments/issues/1197))
+
+### Features
+
+* **deps:** update dependency path-to-regexp to v9 ([#1197](https://github.com/christophehurpeau/router-segments/issues/1197))
+
+### Bug Fixes
+
+* **deps:** refresh cross-spawn and minimatch ([#1216](https://github.com/christophehurpeau/router-segments/issues/1216))
+
 ## [12.2.2](https://github.com/christophehurpeau/router-segments/compare/v12.2.1...v12.2.2) (2026-11-03)
 
 ### Bug Fixes

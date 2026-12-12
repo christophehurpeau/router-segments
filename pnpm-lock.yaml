@@ -16,8 +16,8 @@ importers:
         version: 9.0.1
     devDependencies:
       '@pob/eslint-config':
-        specifier: 68.8.0
-        version: 68.8.0(@typescript/typescript6@6.0.2)(eslint@10.16.0)(typescript@7.0.2)
+        specifier: 68.9.0
+        version: 68.9.0(@typescript/typescript6@6.0.2)(eslint@10.16.0)(typescript@7.0.2)
       '@pob/rollup-esbuild':
         specifier: 12.1.0
         version: 12.1.0(@typescript/typescript6@6.0.2)
@@ -641,8 +641,8 @@ packages:
     cpu: [x64]
     os: [win32]
 
-  '@pob/eslint-config@68.8.0':
-    resolution: {integrity: sha512-Gf61mSmHE2TTFOA0WyriI18WVSPHJY6QsVMuhueni3aaqn9fOSlBWl4lpO2W6CBI5UYf52BIyoBbMzTbw+VARA==}
+  '@pob/eslint-config@68.9.0':
+    resolution: {integrity: sha512-0Bl8Gmci1RPkvzGRc2rQw0TuxYVfcmzHM+b9nDKw6y463ke9MzV2QrsC4FPznwXXdchM1KYHKL86SrNa0aqfXQ==}
     engines: {node: ^22.23.4 || ^24.22.1 || >=26.13.0}
     peerDependencies:
       eslint: ^10.14.0
@@ -651,8 +651,8 @@ packages:
       typescript:
         optional: true
 
-  '@pob/eslint-plugin@67.6.0':
-    resolution: {integrity: sha512-LZTAG3QvphoBdYheBVx1oLAXwBTN0y/NIOnxw2u7jP6XyExC3DlEen/g+2SbQ+5zctJPrXsugxTWOweOQZQhwg==}
+  '@pob/eslint-plugin@67.7.0':
+    resolution: {integrity: sha512-61YNSBSS9wzh1UNilYIQcg/PWd+0NSSrXBGzd1OkGqe7cGlQPlwE6fTO5337zIzdKMsOGSapWAJoEmayaJ66Fg==}
     engines: {node: ^22.23.4 || ^24.22.1 || >=26.13.0}
     peerDependencies:
       eslint: ^10.0.2
@@ -2778,10 +2778,10 @@ snapshots:
   '@oxlint/binding-win32-x64-msvc@1.96.0':
     optional: true
 
-  '@pob/eslint-config@68.8.0(@typescript/typescript6@6.0.2)(eslint@10.16.0)(typescript@7.0.2)':
+  '@pob/eslint-config@68.9.0(@typescript/typescript6@6.0.2)(eslint@10.16.0)(typescript@7.0.2)':
     dependencies:
       '@eslint/json': 2.1.2
-      '@pob/eslint-plugin': 67.6.0(@typescript/typescript6@6.0.2)(eslint@10.16.0)
+      '@pob/eslint-plugin': 67.7.0(@typescript/typescript6@6.0.2)(eslint@10.16.0)
       '@typescript-eslint/parser': 8.75.0(@typescript/typescript6@6.0.2)(eslint@10.16.0)(typescript@7.0.2)
       check-package-dependencies: 13.3.0(eslint@10.16.0)
       eslint: 10.16.0
@@ -2798,7 +2798,7 @@ snapshots:
       - supports-color
       - ts-declaration-location
 
-  '@pob/eslint-plugin@67.6.0(@typescript/typescript6@6.0.2)(eslint@10.16.0)':
+  '@pob/eslint-plugin@67.7.0(@typescript/typescript6@6.0.2)(eslint@10.16.0)':
     dependencies:
       eslint: 10.16.0
     optionalDependencies:

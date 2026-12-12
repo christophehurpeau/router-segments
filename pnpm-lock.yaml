@@ -19,8 +19,8 @@ importers:
         specifier: 68.8.0
         version: 68.8.0(@typescript/typescript6@6.0.2)(eslint@10.16.0)(typescript@7.0.2)
       '@pob/rollup-esbuild':
-        specifier: 12.1.0
-        version: 12.1.0(@typescript/typescript6@6.0.2)
+        specifier: 12.2.0
+        version: 12.2.0(@typescript/typescript6@6.0.2)
       '@pob/root':
         specifier: 29.0.0
         version: 29.0.0
@@ -661,8 +661,8 @@ packages:
       typescript:
         optional: true
 
-  '@pob/rollup-esbuild@12.1.0':
-    resolution: {integrity: sha512-QYFJN1LVHqC38XcJyb3x7S7S4FUZI9pB25/NkFXo11p3iSTUIbF2dJwxgs/sQKtEnBWPGKwMYVtWwUaUQFq7HA==}
+  '@pob/rollup-esbuild@12.2.0':
+    resolution: {integrity: sha512-UGWME+5lBqpS5hfmrLnJhiFC0a6F/dXwKJJq3C82Kzks9ki+IRXptGakpnBW4qeDTIap1dnOmWwS55MyFDTyqA==}
     engines: {node: ^22.23.4 || ^24.22.1 || >=26.13.0}
     hasBin: true
     peerDependencies:
@@ -672,8 +672,8 @@ packages:
       rollup:
         optional: true
 
-  '@pob/rollup@8.10.0':
-    resolution: {integrity: sha512-hH8VyEn2rf25ZwlbJB5WkO1WxCrEtYesogWI9+GoT8DYk/7HfUDApnkk608UPkAAygn4e4neW1qQ3BF0pqCoVg==}
+  '@pob/rollup@8.11.0':
+    resolution: {integrity: sha512-asSTfoKImwm2+5dp/sYkI5m1lleRocE/ZoeDw3nHtyNvKeqjNGe+SnxHKUf97BEfP3PvcOLvqL13wKabNqIr+Q==}
     engines: {node: ^22.23.4 || ^24.22.1 || >=26.13.0}
     hasBin: true
 
@@ -2804,9 +2804,9 @@ snapshots:
     optionalDependencies:
       typescript: '@typescript/typescript6@6.0.2'
 
-  '@pob/rollup-esbuild@12.1.0(@typescript/typescript6@6.0.2)':
+  '@pob/rollup-esbuild@12.2.0(@typescript/typescript6@6.0.2)':
     dependencies:
-      '@pob/rollup': 8.10.0
+      '@pob/rollup': 8.11.0
       '@rollup/plugin-node-resolve': 16.0.3(rollup@4.70.2)
       '@rollup/plugin-replace': 6.0.3(rollup@4.70.2)
       '@rollup/plugin-run': 3.2.0(rollup@4.70.2)
@@ -2818,7 +2818,7 @@ snapshots:
     transitivePeerDependencies:
       - supports-color
 
-  '@pob/rollup@8.10.0':
+  '@pob/rollup@8.11.0':
     dependencies:
       rollup: 4.70.2
 

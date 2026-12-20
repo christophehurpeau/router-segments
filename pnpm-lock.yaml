@@ -9,8 +9,8 @@ importers:
   .:
     dependencies:
       nightingale-logger:
-        specifier: ^18.2.0
-        version: 18.2.0
+        specifier: ^18.3.0
+        version: 18.3.0
       path-to-regexp:
         specifier: ^9.0.1
         version: 9.0.1
@@ -1998,6 +1998,10 @@ packages:
     resolution: {integrity: sha512-ni7Qztw3bb2GTuNyyo0YxHEDaUNL14lP/fhJOjNFUqK8nc9ZGpBWmdp3+3MKrZbonEEvK7vkHo8ktTb+grqsOQ==}
     engines: {node: '>=22.18.0'}
 
+  nightingale-logger@18.3.0:
+    resolution: {integrity: sha512-NboLpUO8mxUMA8vWdHcyLGPCk3gejvf/JhYjNRT84JSpXyzGiwztNAQ3wg2OXPKBnJMLtvZzHuK+8XqFo3SrCQ==}
+    engines: {node: ^22.23.4 || ^24.22.1 || >=26.13.0}
+
   nightingale-types@18.2.0:
     resolution: {integrity: sha512-4eGgasLzIzyeAXz2ASosL3RHZ8awLMLrYV/xCeYbFN+dJFJ9Wx0y/vztFrOno2QmWXiDrYpyaH6Vi3Jdc389QQ==}
     engines: {node: '>=22.18.0'}
@@ -3877,6 +3881,12 @@ snapshots:
   nightingale-levels@18.2.0: {}
 
   nightingale-logger@18.2.0:
+    dependencies:
+      '@types/node': 22.19.3
+      nightingale-levels: 18.2.0
+      nightingale-types: 18.2.0
+
+  nightingale-logger@18.3.0:
     dependencies:
       '@types/node': 22.19.3
       nightingale-levels: 18.2.0

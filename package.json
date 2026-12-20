@@ -52,7 +52,7 @@
     "watch": "yarn clean:build && rollup --config rollup.config.mjs --watch"
   },
   "dependencies": {
-    "nightingale-logger": "^18.2.0",
+    "nightingale-logger": "^18.3.0",
     "path-to-regexp": "^9.0.1"
   },
   "devDependencies": {
@@ -62,8 +62,8 @@
     "@types/node": "22.19.3",
     "@typescript/native": "npm:typescript@7.0.2",
     "@vitest/coverage-v8": "5.1.2",
-    "eslint": "10.16.0",
-    "tsrs": "7.1.0-rc.2",
+    "eslint": "10.17.0",
+    "tsrs": "7.1.0-rc.5",
     "typedoc": "0.28.20",
     "typescript": "npm:@typescript/typescript6@6.0.2",
     "vite": "8.4.2",

@@ -3,6 +3,26 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [14.0.0](https://github.com/christophehurpeau/router-segments/compare/v13.0.0...v14.0.0) (2026-12-25)
+
+### ⚠ BREAKING CHANGES
+
+* **deps:** drop Node 22, engines.node is now ^24.24.0 || >=26.15.0
+
+### Features
+
+* **deps:** update dependency nightingale-logger to ^18.3.0 ([#1231](https://github.com/christophehurpeau/router-segments/issues/1231))
+* **deps:** update nightingale-logger to ^19.0.0 ([#1241](https://github.com/christophehurpeau/router-segments/issues/1241))
+
+### Bug Fixes
+
+* **deps:** refresh parse5 ([#1238](https://github.com/christophehurpeau/router-segments/issues/1238))
+* **deps:** update dependency path-to-regexp to ^9.0.1 ([#1219](https://github.com/christophehurpeau/router-segments/issues/1219))
+
+### Miscellaneous Chores
+
+* **deps:** update @pob/root to 30.0.0 ([#1239](https://github.com/christophehurpeau/router-segments/issues/1239))
+
 ## [13.0.0](https://github.com/christophehurpeau/router-segments/compare/v12.2.2...v13.0.0) (2026-12-05)
 
 ### ⚠ BREAKING CHANGES

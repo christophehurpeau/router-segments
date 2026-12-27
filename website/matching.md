@@ -32,7 +32,7 @@ if (match) {
 | ------------- | ----------------------------------------------------------------------------------------------------- |
 | `ref`         | The ref of the route.                                                                                 |
 | `path`        | The path passed to `find`.                                                                            |
-| `namedParams` | A `Map` of the parameters, or `undefined` when there are none.                                        |
+| `namedParams` | A `Map` of the parameters, or `undefined` when the route has none.                                    |
 | `route`       | The route, the same object as `router.get(key)`.                                                      |
 | `routePath`   | The [path](./api.md#paths) that matched. For the default route of a segment, the path of the segment. |
 
@@ -50,4 +50,4 @@ Compare `match.route` with `router.get(key)` to know which route matched, for ex
 
 `namedParams` includes the parameters of the parent segments.
 
-An [optional parameter](./parameters.md#optional-parts) that is absent is in the map with the value `undefined`.
+An [optional parameter](./parameters.md#optional-parts) that is absent is not in the map. When a route only has optional parameters and none is present, the map is empty.

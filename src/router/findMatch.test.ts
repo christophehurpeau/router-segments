@@ -94,7 +94,17 @@ describe("find with /*", () => {
   test("/test/", () => {
     const match = findMatch("/test/", routes)!;
     expect(match).toBeTruthy();
-    expect(match.namedParams).toEqual(new Map([["rest", undefined]]));
+    expect(match.namedParams).toEqual(new Map());
+  });
+
+  test("an absent optional parameter is not in namedParams", () => {
+    const optionalRoutes = [
+      createRoute("/posts{/:page}", "/posts{/:page}", ref),
+    ];
+    const absent = findMatch("/posts", optionalRoutes)!;
+    expect([...absent.namedParams!]).toEqual([]);
+    const present = findMatch("/posts/2", optionalRoutes)!;
+    expect([...present.namedParams!]).toEqual([["page", "2"]]);
   });
 
   test("/test/1", () => {

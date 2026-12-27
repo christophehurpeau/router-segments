@@ -1,0 +1,13 @@
+# router-segments
+
+> Router with segments
+
+## Others
+
+- [API reference](https://christophehurpeau.github.io/router-segments/api.md): Every export of router-segments, with the methods of the builder and the router.
+- [Localized routes](https://christophehurpeau.github.io/router-segments/localized.md): Give a route or a segment a different path in each locale, then match and generate paths for a locale.
+- [Matching a path](https://christophehurpeau.github.io/router-segments/matching.md): Find the route of a path with find, read its parameters, and what is not handled for you.
+- [Parameters and patterns](https://christophehurpeau.github.io/router-segments/parameters.md): The syntax of route paths, with parameters, optional parts and wildcards.
+- [Defining routes](https://christophehurpeau.github.io/router-segments/routes.md): Add routes and segments to a router builder, name them, and order them.
+- [TypeScript](https://christophehurpeau.github.io/router-segments/typescript.md): Type the refs and the locales of a router, and what the types do not check.
+- [Generating a URL](https://christophehurpeau.github.io/router-segments/urls.md): Generate the path of a route from its key and its parameters with toPath, and the errors it throws.

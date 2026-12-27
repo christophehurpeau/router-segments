@@ -50,3 +50,4 @@ Keys and parameters are not checked by the types. At runtime:
 | `Expected "id" to be a non-empty string` | The value is a number, an empty string or another type. |
 | `Expected "path" to be a non-empty array` | The value of a wildcard is a string or an empty array. |
 | `Missing locale` | `toPath` was called for a localized route. |
+| `Unknown localized route for locale it` | `toLocalizedPath` was called with a locale the route has no path for. |

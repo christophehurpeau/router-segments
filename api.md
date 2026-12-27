@@ -8,7 +8,7 @@
 
 `createRouterBuilder<Locales, RouteRef>(locales?: Locales[]): RouterBuilder<Locales, RouteRef>`
 
-Creates an empty builder. `locales` is required for [localized routes](https://christophehurpeau.github.io/router-segments/localized.md). Its first item is the locale used for default keys.
+Creates an empty builder. `locales` is required for [localized routes](https://christophehurpeau.github.io/router-segments/localized.md). Its first item is the locale used for default keys, and by `find` when none is given.
 
 ## RouterBuilder
 
@@ -33,7 +33,7 @@ The segment builder has the same `add*` methods, which return nothing, and:
 
 | Method | Description |
 | - | - |
-| `find(path, locale?)` | Returns a [`RouteMatch`](#routematch) or `null`. `locale` defaults to `"en"`. See [Matching a path](https://christophehurpeau.github.io/router-segments/matching.md). |
+| `find(path, locale?)` | Returns a [`RouteMatch`](#routematch) or `null`. `locale` defaults to the first locale. See [Matching a path](https://christophehurpeau.github.io/router-segments/matching.md). |
 | `toPath(key, args?)` | Returns the path of a route that is not localized. See [Generating a URL](https://christophehurpeau.github.io/router-segments/urls.md). |
 | `toLocalizedPath(locale, key, args?)` | Returns the path of a route in a locale. See [Localized routes](https://christophehurpeau.github.io/router-segments/localized.md#generating-a-url). |
 | `get(key)` | Returns the [`EndRoute`](#routes) with this key, or throws. |

@@ -12,7 +12,7 @@ url: https://christophehurpeau.github.io/router-segments/api.md
 
 `createRouterBuilder<Locales, RouteRef>(locales?: Locales[]): RouterBuilder<Locales, RouteRef>`
 
-Creates an empty builder. `locales` is required for [localized routes](https://christophehurpeau.github.io/router-segments/localized.md). Its first item is the locale used for default keys.
+Creates an empty builder. `locales` is required for [localized routes](https://christophehurpeau.github.io/router-segments/localized.md). Its first item is the locale used for default keys, and by `find` when none is given.
 
 ## RouterBuilder
 
@@ -37,7 +37,7 @@ The segment builder has the same `add*` methods, which return nothing, and:
 
 | Method | Description |
 | - | - |
-| `find(path, locale?)` | Returns a [`RouteMatch`](#routematch) or `null`. `locale` defaults to `"en"`. See [Matching a path](https://christophehurpeau.github.io/router-segments/matching.md). |
+| `find(path, locale?)` | Returns a [`RouteMatch`](#routematch) or `null`. `locale` defaults to the first locale. See [Matching a path](https://christophehurpeau.github.io/router-segments/matching.md). |
 | `toPath(key, args?)` | Returns the path of a route that is not localized. See [Generating a URL](https://christophehurpeau.github.io/router-segments/urls.md). |
 | `toLocalizedPath(locale, key, args?)` | Returns the path of a route in a locale. See [Localized routes](https://christophehurpeau.github.io/router-segments/localized.md#generating-a-url). |
 | `get(key)` | Returns the [`EndRoute`](#routes) with this key, or throws. |
@@ -204,7 +204,7 @@ console.log(router.toLocalizedPath("fr", "post.edit", { id: "42" })); // "/artic
 
 ## Matching
 
-Always pass the locale to `find`. Only the paths of that locale are tried. Without it, `find` uses `"en"`, not the first locale of your list. With a locale that a route has no path for, `find` throws.
+Always pass the locale to `find`. Only the paths of that locale are tried. Without it, `find` uses the first locale of your list. With an unknown locale, the first localized route tried throws `Unknown localized route for locale it`.
 
 The locale is not read from the path. When it is a prefix such as `/fr/articles`, or comes from the domain or a cookie, resolve it first:
 
@@ -229,7 +229,7 @@ console.log(findPage("/fr/a-propos")?.ref); // "AboutPage"
 
 ## Generating a URL
 
-`router.toLocalizedPath(locale, key, args?)` works like [`toPath`](https://christophehurpeau.github.io/router-segments/urls.md), for a locale. It also accepts the key of a route that is not localized, and then ignores the locale: use it everywhere in a localized app. `toPath` throws `Missing locale` for a localized route.
+`router.toLocalizedPath(locale, key, args?)` works like [`toPath`](https://christophehurpeau.github.io/router-segments/urls.md), for a locale. It also accepts the key of a route that is not localized, and then ignores the locale: use it everywhere in a localized app. `toPath` throws `Missing locale` for a localized route, and `toLocalizedPath` throws `Unknown localized route for locale it` when the route has no path in that locale.
 
 To link to the same page in another locale, use the key of the route and the parameters of the current page:
 
@@ -632,5 +632,6 @@ Keys and parameters are not checked by the types. At runtime:
 | `Expected "id" to be a non-empty string` | The value is a number, an empty string or another type. |
 | `Expected "path" to be a non-empty array` | The value of a wildcard is a string or an empty array. |
 | `Missing locale` | `toPath` was called for a localized route. |
+| `Unknown localized route for locale it` | `toLocalizedPath` was called with a locale the route has no path for. |
 
 

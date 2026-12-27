@@ -16,9 +16,9 @@ Paths use the syntax of [path-to-regexp](https://github.com/pillarjs/path-to-reg
 | ------------------- | -------------------------- | --------------------------- |
 | `/posts/:id`        | `/posts/42`                | `id`: `42`                  |
 | `/posts/:id.:slug`  | `/posts/42.hello`          | `id`: `42`, `slug`: `hello` |
-| `/posts{/:page}`    | `/posts`, `/posts/2`       | `page`: `undefined`, `2`    |
+| `/posts{/:page}`    | `/posts`, `/posts/2`       | `page`: absent, `2`         |
 | `/files/*path`      | `/files/a/b`, not `/files` | `path`: `a/b`               |
-| `/files{/*path}`    | `/files`, `/files/a/b`     | `path`: `undefined`, `a/b`  |
+| `/files{/*path}`    | `/files`, `/files/a/b`     | `path`: absent, `a/b`       |
 | `/posts/:"post-id"` | `/posts/42`                | `post-id`: `42`             |
 
 ## Parameters
@@ -44,7 +44,7 @@ Use a different name for each parameter of a route, segments included. With the 
 
 ## Optional parts
 
-Braces make a part of the path optional. A parameter that is absent is `undefined` in `namedParams`, although its type is `string`.
+Braces make a part of the path optional. A parameter that is absent from the path is not in `namedParams`.
 
 ```ts
 import { createRouterBuilder } from "router-segments";

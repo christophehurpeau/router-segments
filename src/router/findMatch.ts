@@ -63,8 +63,9 @@ const internalFindMatch = <Locales extends LocaleType, RouteRef>({
 
       routePath.namedParams.forEach((paramName: number | string) => {
         const paramValue = match[group++];
-        if (paramValue !== undefined || !namedParams!.has(paramName)) {
-          namedParams!.set(paramName, paramValue!);
+        // undefined for an absent optional parameter
+        if (paramValue !== undefined) {
+          namedParams!.set(paramName, paramValue);
         }
       });
     }

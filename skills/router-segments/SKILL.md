@@ -61,7 +61,6 @@ router.toLocalizedPath("fr", "post", { id: "42" }); // "/articles/42"
 - `find` is case-sensitive, and a trailing slash does not match, except on the path of a segment with a default route.
 - Fixed text with accents or spaces is written encoded in the route: `/caf%C3%A9`.
 - Keys and `args` are not type-checked: an unknown key or a missing parameter throws at runtime.
-- An absent optional parameter is `undefined` in `namedParams`, despite its type.
 
 ## Common mistakes
 

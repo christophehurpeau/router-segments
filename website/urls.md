@@ -4,6 +4,7 @@ description: Generate the path of a route from its key and its parameters with t
 sources:
   - src/router/createRouter.ts
   - src/routes/createRoutePath.ts
+  - src/routes/LocalizedEndRoute.ts
 ---
 
 # Generating a URL
@@ -49,10 +50,11 @@ For a localized route, use [`toLocalizedPath`](./localized.md#generating-a-url).
 
 Keys and parameters are not checked by the types. At runtime:
 
-| Error                                     | Cause                                                   |
-| ----------------------------------------- | ------------------------------------------------------- |
-| `No route named "posts.view"`             | Unknown key. `get` and `toLocalizedPath` throw it too.  |
-| `Missing parameters: id`                  | A required parameter is absent or `undefined`.          |
-| `Expected "id" to be a non-empty string`  | The value is a number, an empty string or another type. |
-| `Expected "path" to be a non-empty array` | The value of a wildcard is a string or an empty array.  |
-| `Missing locale`                          | `toPath` was called for a localized route.              |
+| Error                                     | Cause                                                                 |
+| ----------------------------------------- | --------------------------------------------------------------------- |
+| `No route named "posts.view"`             | Unknown key. `get` and `toLocalizedPath` throw it too.                |
+| `Missing parameters: id`                  | A required parameter is absent or `undefined`.                        |
+| `Expected "id" to be a non-empty string`  | The value is a number, an empty string or another type.               |
+| `Expected "path" to be a non-empty array` | The value of a wildcard is a string or an empty array.                |
+| `Missing locale`                          | `toPath` was called for a localized route.                            |
+| `Unknown localized route for locale it`   | `toLocalizedPath` was called with a locale the route has no path for. |

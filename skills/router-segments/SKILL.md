@@ -67,7 +67,7 @@ router.toLocalizedPath("fr", "post", { id: "42" }); // "/articles/42"
 
 ### CRITICAL: `find` without the locale
 
-It uses `"en"`, not the first locale of the router. It throws or returns the wrong result for the others.
+It uses the first locale of the router, so the paths of the other locales are not found.
 
 ```ts
 import type { Router } from "router-segments";

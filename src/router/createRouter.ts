@@ -16,6 +16,7 @@ export interface Router<Locales extends LocaleType | never, RouteRef> {
 export function createRouter<Locales extends LocaleType | never, RouteRef>(
   routes: Routes<Locales, RouteRef>,
   routeMap: RouteMap<Locales, RouteRef>,
+  defaultLocale?: Locales,
 ): Router<Locales, RouteRef> {
   const getRequiredRoute = (routeKey: string): EndRoute<Locales, RouteRef> => {
     const route = routeMap.get(routeKey);
@@ -27,7 +28,7 @@ export function createRouter<Locales extends LocaleType | never, RouteRef>(
     get: getRequiredRoute,
     find: (
       path: string,
-      locale?: Locales,
+      locale: Locales | undefined = defaultLocale,
     ): RouteMatch<Locales, RouteRef> | null => findMatch(path, routes, locale),
     toPath: (key: string, args?: Record<string, any>): string =>
       getRequiredRoute(key).getPath().toPath(args),

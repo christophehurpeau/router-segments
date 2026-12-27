@@ -107,7 +107,7 @@ export function createRouterBuilder<Locales extends LocaleType, RouteRef>(
     },
 
     getRoutes: () => routes,
-    createRouter: () => createRouter(routes, routeMap),
+    createRouter: () => createRouter(routes, routeMap, defaultLocale),
   };
   return builder;
 }

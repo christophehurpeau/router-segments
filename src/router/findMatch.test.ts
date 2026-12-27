@@ -13,13 +13,9 @@ test("unknown localized route", () => {
   const ref = Symbol("ref");
   const routes = [new LocalizedEndRoute(new Map(), ref)];
   const findUnknownLocalizedMatch = () => findMatch("/", routes, "it");
-  if (process.env.NODE_ENV === "production") {
-    expect(findUnknownLocalizedMatch).toThrow();
-  } else {
-    expect(findUnknownLocalizedMatch).toThrow(
-      "Unknown localized route for locale it",
-    );
-  }
+  expect(findUnknownLocalizedMatch).toThrow(
+    "Unknown localized route for locale it",
+  );
 });
 
 test("find match segment without default route", () => {

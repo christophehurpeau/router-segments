@@ -22,6 +22,8 @@
   "type": "module",
   "sideEffects": false,
   "main": "./dist/index-node.mjs",
+  "module": "./dist/index-browser.es.js",
+  "browser": "./dist/index-browser.es.js",
   "types": "./dist/definitions/index.d.ts",
   "exports": {
     "./package.json": "./package.json",
@@ -29,6 +31,9 @@
       "types": "./dist/definitions/index.d.ts",
       "node": {
         "import": "./dist/index-node.mjs"
+      },
+      "browser": {
+        "import": "./dist/index-browser.es.js"
       }
     }
   },
@@ -76,6 +81,11 @@
   "commitlint": {
     "extends": [
       "@pob/root/commitlint-config"
+    ]
+  },
+  "browserslist": {
+    "production": [
+      "defaults"
     ]
   },
   "devEngines": {

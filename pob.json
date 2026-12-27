@@ -25,6 +25,9 @@
         "target": "node",
         "version": "24",
         "omitVersionInFileName": true
+      },
+      {
+        "target": "browser"
       }
     ],
     "typescript": true

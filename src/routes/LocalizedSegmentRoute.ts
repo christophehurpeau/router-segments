@@ -24,7 +24,11 @@ export class LocalizedSegmentRoute<Locales extends LocaleType, RouteRef>
 
   getPath(locale?: Locales): SegmentRoutePath {
     if (!locale) throw new Error("Missing locale");
-    return this.localizedPaths.get(locale)!;
+    const path = this.localizedPaths.get(locale);
+    if (!path) {
+      throw new Error(`Unknown localized route for locale ${locale}`);
+    }
+    return path;
   }
 
   isSegment(): true {

@@ -32,7 +32,7 @@ const internalFindMatch = <Locales extends LocaleType, RouteRef>({
   path,
   completePath,
   routes,
-  locale = "en" as Locales,
+  locale,
   namedParams: parentNamedParams,
 }: InternalFindMatchParams<Locales, RouteRef>): RouteMatch<
   Locales,
@@ -42,11 +42,6 @@ const internalFindMatch = <Locales extends LocaleType, RouteRef>({
 
   routes.some((route): boolean => {
     const routePath: RoutePathInterface = route.getPath(locale);
-
-    /* istanbul ignore next */
-    if (process.env.NODE_ENV !== "production" && !routePath) {
-      throw new Error(`Unknown localized route for locale ${locale}`);
-    }
 
     /* istanbul ignore next */
     if (process.env.NODE_ENV !== "production" && logger) {

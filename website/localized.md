@@ -51,7 +51,7 @@ console.log(router.toLocalizedPath("fr", "post.edit", { id: "42" })); // "/artic
 
 ## Matching
 
-Always pass the locale to `find`. Only the paths of that locale are tried. Without it, `find` uses `"en"`, not the first locale of your list. With a locale that a route has no path for, `find` throws.
+Always pass the locale to `find`. Only the paths of that locale are tried. Without it, `find` uses the first locale of your list. With an unknown locale, the first localized route tried throws `Unknown localized route for locale it`.
 
 The locale is not read from the path. When it is a prefix such as `/fr/articles`, or comes from the domain or a cookie, resolve it first:
 
@@ -76,7 +76,7 @@ console.log(findPage("/fr/a-propos")?.ref); // "AboutPage"
 
 ## Generating a URL
 
-`router.toLocalizedPath(locale, key, args?)` works like [`toPath`](./urls.md), for a locale. It also accepts the key of a route that is not localized, and then ignores the locale: use it everywhere in a localized app. `toPath` throws `Missing locale` for a localized route.
+`router.toLocalizedPath(locale, key, args?)` works like [`toPath`](./urls.md), for a locale. It also accepts the key of a route that is not localized, and then ignores the locale: use it everywhere in a localized app. `toPath` throws `Missing locale` for a localized route, and `toLocalizedPath` throws `Unknown localized route for locale it` when the route has no path in that locale.
 
 To link to the same page in another locale, use the key of the route and the parameters of the current page:
 

@@ -58,4 +58,4 @@ The type of the segment builder is not exported. If you need it, derive it: `Par
 ## What is not checked
 
 - Route keys are `string` and the parameters of `toPath` are `any`: a wrong key, a missing parameter or a number only fails [at runtime](https://christophehurpeau.github.io/router-segments/urls.md#errors).
-- `namedParams` is a `Map<string, string>`: the names are not checked, and an absent [optional parameter](https://christophehurpeau.github.io/router-segments/parameters.md#optional-parts) is `undefined`.
+- `namedParams` is a `Map<string, string>`: the names are not checked, so `get` returns `string | undefined` even for a required parameter.

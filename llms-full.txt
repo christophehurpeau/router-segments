@@ -281,7 +281,7 @@ if (match) {
 | - | - |
 | `ref` | The ref of the route. |
 | `path` | The path passed to `find`. |
-| `namedParams` | A `Map` of the parameters, or `undefined` when there are none. |
+| `namedParams` | A `Map` of the parameters, or `undefined` when the route has none. |
 | `route` | The route, the same object as `router.get(key)`. |
 | `routePath` | The [path](https://christophehurpeau.github.io/router-segments/api.md#paths) that matched. For the default route of a segment, the path of the segment. |
 
@@ -299,7 +299,7 @@ Compare `match.route` with `router.get(key)` to know which route matched, for ex
 
 `namedParams` includes the parameters of the parent segments.
 
-An [optional parameter](https://christophehurpeau.github.io/router-segments/parameters.md#optional-parts) that is absent is in the map with the value `undefined`.
+An [optional parameter](https://christophehurpeau.github.io/router-segments/parameters.md#optional-parts) that is absent is not in the map. When a route only has optional parameters and none is present, the map is empty.
 
 
 
@@ -317,9 +317,9 @@ Paths use the syntax of [path-to-regexp](https://github.com/pillarjs/path-to-reg
 | - | - | - |
 | `/posts/:id` | `/posts/42` | `id`: `42` |
 | `/posts/:id.:slug` | `/posts/42.hello` | `id`: `42`, `slug`: `hello` |
-| `/posts{/:page}` | `/posts`, `/posts/2` | `page`: `undefined`, `2` |
+| `/posts{/:page}` | `/posts`, `/posts/2` | `page`: absent, `2` |
 | `/files/*path` | `/files/a/b`, not `/files` | `path`: `a/b` |
-| `/files{/*path}` | `/files`, `/files/a/b` | `path`: `undefined`, `a/b` |
+| `/files{/*path}` | `/files`, `/files/a/b` | `path`: absent, `a/b` |
 | `/posts/:"post-id"` | `/posts/42` | `post-id`: `42` |
 
 ## Parameters
@@ -345,7 +345,7 @@ Use a different name for each parameter of a route, segments included. With the 
 
 ## Optional parts
 
-Braces make a part of the path optional. A parameter that is absent is `undefined` in `namedParams`, although its type is `string`.
+Braces make a part of the path optional. A parameter that is absent from the path is not in `namedParams`.
 
 ```ts
 import { createRouterBuilder } from "router-segments";
@@ -572,7 +572,7 @@ The type of the segment builder is not exported. If you need it, derive it: `Par
 ## What is not checked
 
 - Route keys are `string` and the parameters of `toPath` are `any`: a wrong key, a missing parameter or a number only fails [at runtime](https://christophehurpeau.github.io/router-segments/urls.md#errors).
-- `namedParams` is a `Map<string, string>`: the names are not checked, and an absent [optional parameter](https://christophehurpeau.github.io/router-segments/parameters.md#optional-parts) is `undefined`.
+- `namedParams` is a `Map<string, string>`: the names are not checked, so `get` returns `string | undefined` even for a required parameter.
 
 
 

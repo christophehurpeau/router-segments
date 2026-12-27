@@ -121,7 +121,7 @@ A router that finds the route of a path and generates the path of a route. It do
 npm install router-segments
 ```
 
-The package is ESM only. Its `exports` only declare the `node` condition: a bundler that targets the browser does not resolve it unless `node` is added to its resolve conditions.
+The package is ESM only, with a build for Node.js and one for browsers. The browser build needs a bundler that replaces `process.env.NODE_ENV`, as Vite and webpack do.
 
 ## Example
 

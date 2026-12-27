@@ -41,6 +41,6 @@ Compare `match.route` with `router.get(key)` to know which route matched, for ex
 
 ## Reading parameters
 
-Read parameters by name instead of iterating the map. It includes those of the parent segments, and it can also include those of a segment that was tried first and did not match in the end.
+`namedParams` includes the parameters of the parent segments.
 
 An [optional parameter](https://christophehurpeau.github.io/router-segments/parameters.md#optional-parts) that is absent is in the map with the value `undefined`.

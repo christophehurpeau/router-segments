@@ -3,6 +3,20 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [15.0.0](https://github.com/christophehurpeau/router-segments/compare/v14.0.0...v15.0.0) (2026-12-27)
+
+### ⚠ BREAKING CHANGES
+
+* leave absent optional parameters out of namedParams ([#1249](https://github.com/christophehurpeau/router-segments/issues/1249))
+* use the first locale by default in find, and throw a clear error for an unknown locale ([#1246](https://github.com/christophehurpeau/router-segments/issues/1246))
+
+### Bug Fixes
+
+* add a browser build, so that bundlers targeting browsers resolve the package ([#1248](https://github.com/christophehurpeau/router-segments/issues/1248))
+* do not keep in namedParams the parameters of a segment that did not match ([#1245](https://github.com/christophehurpeau/router-segments/issues/1245))
+* leave absent optional parameters out of namedParams ([#1249](https://github.com/christophehurpeau/router-segments/issues/1249))
+* use the first locale by default in find, and throw a clear error for an unknown locale ([#1246](https://github.com/christophehurpeau/router-segments/issues/1246))
+
 ## [14.0.0](https://github.com/christophehurpeau/router-segments/compare/v13.0.0...v14.0.0) (2026-12-25)
 
 ### ⚠ BREAKING CHANGES

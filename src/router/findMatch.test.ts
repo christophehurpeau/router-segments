@@ -48,6 +48,49 @@ test("find segments with multiple named params", () => {
   );
 });
 
+describe("params of a segment that does not match in the end", () => {
+  const ref = Symbol("ref");
+
+  test("are not kept for the next routes", () => {
+    const userSegment = createSegmentRoute<never, symbol>("/:user", "/:user");
+    userSegment.nestedRoutes.push(
+      createRoute("/settings", "/:user/settings", ref),
+    );
+    const routes = [
+      userSegment,
+      createRoute<never, symbol>("/static/x", "/static/x", ref),
+      createRoute<never, symbol>("/:page/about", "/:page/about", ref),
+    ];
+
+    expect(findMatch("/static/x", routes)!.namedParams).toBe(undefined);
+    expect(findMatch("/team/about", routes)!.namedParams).toEqual(
+      new Map([["page", "team"]]),
+    );
+  });
+
+  test("are not kept inside a parent segment", () => {
+    const teamSegment = createSegmentRoute<never, symbol>("/:team", "/:team");
+    const userSegment = createSegmentRoute<never, symbol>(
+      "/:user",
+      "/:team/:user",
+    );
+    userSegment.nestedRoutes.push(
+      createRoute("/settings", "/:team/:user/settings", ref),
+    );
+    teamSegment.nestedRoutes.push(
+      userSegment,
+      createRoute("/:page/about", "/:team/:page/about", ref),
+    );
+
+    expect(findMatch("/a/b/about", [teamSegment])!.namedParams).toEqual(
+      new Map([
+        ["team", "a"],
+        ["page", "b"],
+      ]),
+    );
+  });
+});
+
 describe("find with /*", () => {
   const ref = Symbol("ref");
   const routes = [createRoute("/test/{*rest}", "/test/{*rest}", ref)];

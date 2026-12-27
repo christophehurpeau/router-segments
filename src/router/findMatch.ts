@@ -33,7 +33,7 @@ const internalFindMatch = <Locales extends LocaleType, RouteRef>({
   completePath,
   routes,
   locale = "en" as Locales,
-  namedParams,
+  namedParams: parentNamedParams,
 }: InternalFindMatchParams<Locales, RouteRef>): RouteMatch<
   Locales,
   RouteRef
@@ -59,10 +59,12 @@ const internalFindMatch = <Locales extends LocaleType, RouteRef>({
 
     const matchedValue = match[0]; // remove m[0], === path;
 
+    let namedParams = parentNamedParams;
+
     if (routePath.namedParams.length > 0) {
       let group = 1;
-      // set params
-      if (!namedParams) namedParams = new Map();
+      // copied, as the next routes are tried when this one does not match in the end
+      namedParams = new Map(parentNamedParams);
 
       routePath.namedParams.forEach((paramName: number | string) => {
         const paramValue = match[group++];

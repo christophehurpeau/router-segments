@@ -1,0 +1,10 @@
+[
+  { "type": "file", "name": "index", "label": "Introduction" },
+  { "type": "file", "name": "routes", "label": "Defining routes" },
+  { "type": "file", "name": "parameters", "label": "Parameters and patterns" },
+  { "type": "file", "name": "matching", "label": "Matching a path" },
+  { "type": "file", "name": "urls", "label": "Generating a URL" },
+  { "type": "file", "name": "localized", "label": "Localized routes" },
+  { "type": "file", "name": "typescript", "label": "TypeScript" },
+  { "type": "file", "name": "api", "label": "API reference" }
+]

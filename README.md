@@ -15,68 +15,41 @@
   <a href="https://christophehurpeau.github.io/router-segments/"><img src="https://img.shields.io/website.svg?down_color=lightgrey&down_message=offline&up_color=blue&up_message=online&url=https%3A%2F%2Fchristophehurpeau.github.io%2Frouter-segments%2F?style=flat-square"></a>
 </p>
 
-### Why another router ?
+## Install
 
-This router take full advantages of segments, building a tree of regexp to avoid having 500 regexp calls for one route.
+```sh
+npm install router-segments
+```
 
-### How to use
+## Usage
 
-router-segments uses [path-to-regexp](https://www.npmjs.com/package/path-to-regexp) for matching the route paths,
-also used by [expressjs](https://expressjs.com/en/guide/routing.html), [koa-router](https://www.npmjs.com/package/koa-router)
-and many other routers.
-
-```js
+```ts
 import { createRouterBuilder } from "router-segments";
 
-const builder = createRouterBuilder();
+const router = createRouterBuilder<never, string>()
+  .add("/", "HomePage", "home")
+  .addSegment("/posts", (segment) => {
+    segment.defaultRoute("PostListPage", "posts");
+    segment.add("/:id", "PostPage", "post");
+  })
+  .createRouter();
 
-builder.add("/", ref);
-builder.addSegment("/post", (segmentBuilder) => {
-  segmentBuilder.add("/:id/:slug", ref, "/post/view");
-  segmentBuilder.defaultRoute(ref, "/post");
-});
+const match = router.find("/posts/42");
+console.log(match?.ref); // "PostPage"
+console.log(match?.namedParams?.get("id")); // "42"
 
-export default builder.createRouter();
+console.log(router.toPath("post", { id: "42" })); // "/posts/42"
 ```
 
-#### Url Generator
+The routes of a segment are only tried when the path starts with that segment, so a path is not tested against every route.
 
-[path-to-regexp documentation](https://www.npmjs.com/package/path-to-regexp#compile-reverse-path-to-regexp)
+## Documentation
 
-```js
-router.toPath("/post/view", { id: "001", slug: "a-slug" });
-// /post/001/a-slug
-```
-
-## Localized routes
-
-```js
-import { createRouterBuilder } from "router-segments";
-
-const builder = createRouterBuilder(["en", "fr"]);
-
-builder.add("/", ref);
-builder.addLocalizedSegment(
-  {
-    en: "/my-blog",
-    fr: "/mon-blog",
-  },
-  (segmentBuilder) => {
-    segmentBuilder.addLocalized(
-      {
-        en: "/post/:id",
-        fr: "/billet/:id",
-      },
-      ref,
-      "/my-blog/post",
-    );
-    segmentBuilder.defaultRoute(ref, "/my-blog");
-  },
-);
-
-export const router = builder.createRouter();
-```
-
-## API
-
-https://christophehurpeau.github.io/router-segments/
+- [Introduction](https://christophehurpeau.github.io/router-segments/)
+- [Defining routes](https://christophehurpeau.github.io/router-segments/routes.html)
+- [Parameters and patterns](https://christophehurpeau.github.io/router-segments/parameters.html)
+- [Matching a path](https://christophehurpeau.github.io/router-segments/matching.html)
+- [Generating a URL](https://christophehurpeau.github.io/router-segments/urls.html)
+- [Localized routes](https://christophehurpeau.github.io/router-segments/localized.html)
+- [TypeScript](https://christophehurpeau.github.io/router-segments/typescript.html)
+- [API reference](https://christophehurpeau.github.io/router-segments/api.html)
